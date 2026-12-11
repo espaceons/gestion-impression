@@ -1,9 +1,10 @@
 <?php
 require_once __DIR__ . '/auth/guard.php';
 
-if (!empty($_SESSION['user_id']) && !empty($_SESSION['role'])) {
+$afficherVitrine = isset($_GET['accueil']);
+
+if (!$afficherVitrine && !empty($_SESSION['user_id']) && !empty($_SESSION['role'])) {
     redirigerSelonRole((string)$_SESSION['role']);
 }
 
-header('Location: ' . urlApp('auth/login.php'));
-exit;
+require_once __DIR__ . '/vitrine.php';
