@@ -9,6 +9,7 @@ if (!$demandeId) {
 }
 
 $typeFichier = ($_GET['type'] ?? 'document') === 'garde' ? 'garde' : 'document';
+$modeAffichage = ($_GET['mode'] ?? 'telecharger') === 'apercevoir' ? 'inline' : 'attachment';
 
 $stmt = $pdo->prepare("
     SELECT id, fichier_nom_original, fichier_stocke,
@@ -25,9 +26,10 @@ if (!$demande) {
     exit('Demande introuvable.');
 }
 
-if (!in_array($demande['statut'], ['acceptee', 'imprimee'], true)) {
+// Autoriser aussi 'en_attente' pour permettre la vérification avant acceptation/refus
+if (!in_array($demande['statut'], ['en_attente', 'acceptee', 'imprimee'], true)) {
     http_response_code(403);
-    exit('Le document ne peut être téléchargé que si la demande est acceptée ou imprimée.');
+    exit('Accès refusé pour ce statut de demande.');
 }
 
 if ($typeFichier === 'garde') {
@@ -69,7 +71,7 @@ if (ob_get_level() > 0) {
 
 header('X-Content-Type-Options: nosniff');
 header('Content-Type: ' . $mimeType);
-header('Content-Disposition: attachment; filename="' . str_replace('"', '', $nomTelechargement) . '"');
+header('Content-Disposition: ' . $modeAffichage . '; filename="' . str_replace('"', '', $nomTelechargement) . '"');
 header('Content-Length: ' . (string)filesize($cheminComplet));
 header('Cache-Control: private, max-age=0, must-revalidate');
 header('Pragma: public');
