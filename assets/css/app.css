@@ -1,0 +1,270 @@
+/* Styles communs (cartes, tableaux, badges, boutons, navbar, footer) */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #f4f6f9;
+    color: #222;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.navbar {
+    background: #1e293b;
+    color: #fff;
+    padding: 12px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+.navbar-brand {
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.navbar-links {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.navbar-links a {
+    color: #e2e8f0;
+    text-decoration: none;
+    font-size: 14px;
+    padding: 6px 10px;
+    border-radius: 4px;
+}
+
+.navbar-links a:hover {
+    background: #334155;
+    color: #fff;
+}
+
+.navbar-user {
+    font-size: 13px;
+    color: #cbd5e1;
+}
+
+.btn-logout {
+    background: #dc2626 !important;
+    color: #fff !important;
+}
+
+.container {
+    width: 100%;
+    max-width: 1100px;
+    margin: 24px auto;
+    padding: 0 20px;
+    flex: 1;
+}
+
+.auth-container {
+    max-width: 440px;
+    margin: 40px auto;
+    padding: 0 16px;
+    flex: 1;
+}
+
+.card {
+    background: #fff;
+    padding: 24px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.group {
+    margin-bottom: 14px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+    font-size: 14px;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 9px;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+input[type="checkbox"] {
+    width: auto;
+    margin-right: 6px;
+}
+
+.btn {
+    padding: 7px 12px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 13px;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-primary {
+    background: #2563eb;
+    color: #fff;
+}
+
+.btn-accept {
+    background: #16a34a;
+    color: #fff;
+}
+
+.btn-refuse {
+    background: #dc2626;
+    color: #fff;
+}
+
+.btn-dl {
+    background: #2563eb;
+    color: #fff;
+    margin-bottom: 6px;
+}
+
+.btn-done {
+    background: #0f766e;
+    color: #fff;
+}
+
+.alert-ok {
+    background: #dcfce7;
+    color: #166534;
+    padding: 10px 14px;
+    border-radius: 4px;
+    margin-bottom: 14px;
+    font-size: 14px;
+}
+
+.alert-err {
+    background: #fee2e2;
+    color: #991b1b;
+    padding: 10px 14px;
+    border-radius: 4px;
+    margin-bottom: 14px;
+    font-size: 14px;
+}
+
+.filtres {
+    margin-bottom: 16px;
+}
+
+.filtres a {
+    display: inline-block;
+    padding: 7px 12px;
+    margin-right: 6px;
+    margin-bottom: 6px;
+    background: #e2e8f0;
+    color: #1e293b;
+    text-decoration: none;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.filtres a.actif {
+    background: #1e293b;
+    color: #fff;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+th,
+td {
+    padding: 10px 12px;
+    border: 1px solid #e2e8f0;
+    text-align: left;
+    vertical-align: top;
+    font-size: 14px;
+}
+
+th {
+    background: #1e293b;
+    color: #fff;
+}
+
+.badge {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.s-en_attente {
+    background: #fef08a;
+    color: #854d0e;
+}
+
+.s-acceptee {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.s-refusee {
+    background: #fecaca;
+    color: #991b1b;
+}
+
+.s-imprimee {
+    background: #bbf7d0;
+    color: #166534;
+}
+
+.inline-form {
+    display: inline-block;
+    margin-top: 4px;
+}
+
+.refus-box {
+    margin-top: 6px;
+}
+
+.refus-box input {
+    padding: 5px;
+    width: 180px;
+    font-size: 12px;
+}
+
+.simu-box {
+    background: #eff6ff;
+    border-left: 4px solid #2563eb;
+    padding: 14px 16px;
+    border-radius: 4px;
+    margin: 16px 0;
+}
+
+.footer {
+    background: #fff;
+    border-top: 1px solid #e2e8f0;
+    padding: 14px 24px;
+    text-align: center;
+    font-size: 13px;
+    color: #64748b;
+}
+.navbar-links a.active {
+    background: #334155;
+    color: #fff;
+    font-weight: bold;
+}
