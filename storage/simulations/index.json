@@ -1,0 +1,38 @@
+[
+    {
+        "id": "99d4f5b4f2edf482",
+        "nom_original": "Proposal-SEP-211317216 (1).pdf",
+        "nom_stocke": "99d4f5b4f2edf482.pdf",
+        "taille_octets": 850021,
+        "format": "ENVELOPPE",
+        "pages": 76,
+        "exemplaires": 10,
+        "cout_estime": "395.160",
+        "origine": "visiteur_anonyme",
+        "date_ajout": "2026-12-14 14:38:02"
+    },
+    {
+        "id": "fa4289d90841366b",
+        "nom_original": "Introduccion-al-analisis-de-circuitos_BOYLESTAD-12.pdf",
+        "nom_stocke": "fa4289d90841366b.pdf",
+        "taille_octets": 23935259,
+        "format": "ENVELOPPE",
+        "pages": 928,
+        "exemplaires": 10,
+        "cout_estime": "4535.880",
+        "origine": "visiteur_anonyme",
+        "date_ajout": "2026-12-14 14:38:01"
+    },
+    {
+        "id": "b4ececa8e19b236d",
+        "nom_original": "2_PDFsam_PAGE DE GARDE.pdf",
+        "nom_stocke": "b4ececa8e19b236d.pdf",
+        "taille_octets": 96518,
+        "format": "A4",
+        "pages": 20,
+        "exemplaires": 1,
+        "cout_estime": "1.620",
+        "origine": "visiteur_anonyme",
+        "date_ajout": "2026-12-14 14:36:46"
+    }
+]

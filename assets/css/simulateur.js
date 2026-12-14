@@ -1,1 +1,0 @@
-// Calcul dynamique du coût et du délai (A4, A5, Enveloppe, Livre, Carnet)

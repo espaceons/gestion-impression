@@ -1,8 +1,37 @@
 <?php
 require_once __DIR__ . '/guard.php';
 
+function urlRedirectionSecurisee(string $cible): string
+{
+    $cible = trim($cible);
+    if ($cible === '') {
+        return '';
+    }
+    // Autorise uniquement un chemin relatif interne (pas http:// ou //)
+    if (preg_match('#^(?:[a-z][a-z0-9+.-]*:|//)#i', $cible)) {
+        return '';
+    }
+    $nettoye = ltrim($cible, '/');
+    // Coupe immédiatement toute boucle vers login.php
+    if (stripos($nettoye, 'login.php') !== false) {
+        return '';
+    }
+    return $nettoye;
+}
+
+$redirectParam = urlRedirectionSecurisee((string)($_GET['redirect'] ?? $_POST['redirect'] ?? ''));
+
 if (!empty($_SESSION['user_id']) && !empty($_SESSION['role'])) {
-    redirigerSelonRole((string)$_SESSION['role']);
+    $roleSession = strtolower(trim((string)$_SESSION['role']));
+    if ($redirectParam !== '') {
+        header('Location: ' . urlApp($redirectParam));
+        exit;
+    }
+    if (in_array($roleSession, ['admin', 'imprimeur', 'demandeur'], true)) {
+        redirigerSelonRole($roleSession);
+    }
+    header('Location: ' . urlApp('vitrine.php'));
+    exit;
 }
 
 $erreur = '';
@@ -12,8 +41,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!verifierCsrf($_POST['csrf_token'] ?? null)) {
         $erreur = 'Jeton de sécurité invalide. Veuillez réessayer.';
     } else {
-        $email = strtolower(trim($_POST['email'] ?? ''));
-        $motDePasse = $_POST['mot_de_passe'] ?? '';
+        $email = strtolower(trim((string)($_POST['email'] ?? '')));
+        $motDePasse = (string)($_POST['mot_de_passe'] ?? '');
 
         if ($email === '' || $motDePasse === '') {
             $erreur = 'Veuillez saisir votre e-mail et votre mot de passe.';
@@ -23,13 +52,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $user = $stmt->fetch();
 
             if ($user && password_verify($motDePasse, (string)$user['mot_de_passe'])) {
+                $roleUser = strtolower(trim((string)$user['role']));
                 session_regenerate_id(true);
                 $_SESSION['user_id'] = (int)$user['id'];
                 $_SESSION['nom'] = (string)$user['nom'];
                 $_SESSION['email'] = (string)$user['email'];
-                $_SESSION['role'] = (string)$user['role'];
+                $_SESSION['role'] = $roleUser;
 
-                redirigerSelonRole((string)$user['role']);
+                if ($redirectParam !== '') {
+                    header('Location: ' . urlApp($redirectParam));
+                    exit;
+                }
+                if (in_array($roleUser, ['admin', 'imprimeur', 'demandeur'], true)) {
+                    redirigerSelonRole($roleUser);
+                }
+                header('Location: ' . urlApp('vitrine.php'));
+                exit;
             } else {
                 $erreur = 'Identifiants incorrects.';
             }
@@ -53,11 +91,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <h2>Connexion</h2>
 
             <?php if ($erreur !== ''): ?>
-            <div class="alert-err"><?= htmlspecialchars($erreur) ?></div>
+                <div class="alert-err"><?= htmlspecialchars($erreur) ?></div>
             <?php endif; ?>
 
             <form method="POST">
                 <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(csrfToken()) ?>">
+                <?php if ($redirectParam !== ''): ?>
+                    <input type="hidden" name="redirect" value="<?= htmlspecialchars($redirectParam) ?>">
+                <?php endif; ?>
 
                 <div class="group">
                     <label for="email">Adresse e-mail</label>
@@ -78,4 +119,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     compte</a>
             </div>
         </div>
-        <?php require_once __DIR__ . '/../includes/footer.php'; ?>
+    </main>
+    <?php require_once __DIR__ . '/../includes/footer.php'; ?>
+</body>
+
+</html>

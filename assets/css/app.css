@@ -1,6 +1,8 @@
 /* Styles communs (cartes, tableaux, badges, boutons, navbar, footer) */
 
-* {
+*,
+*::before,
+*::after {
     box-sizing: border-box;
 }
 
@@ -46,9 +48,11 @@ body {
     border-radius: 4px;
 }
 
-.navbar-links a:hover {
+.navbar-links a:hover,
+.navbar-links a.active {
     background: #334155;
     color: #fff;
+    font-weight: bold;
 }
 
 .navbar-user {
@@ -262,9 +266,4 @@ th {
     text-align: center;
     font-size: 13px;
     color: #64748b;
-}
-.navbar-links a.active {
-    background: #334155;
-    color: #fff;
-    font-weight: bold;
 }

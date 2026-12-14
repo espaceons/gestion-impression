@@ -29,7 +29,7 @@ function exigerRole(array $rolesAutorises): void
 {
     exigerConnexion();
 
-    $roleActuel = (string)$_SESSION['role'];
+    $roleActuel = strtolower(trim((string)$_SESSION['role']));
     if (!in_array($roleActuel, $rolesAutorises, true)) {
         redirigerSelonRole($roleActuel);
     }
@@ -37,17 +37,25 @@ function exigerRole(array $rolesAutorises): void
 
 function redirigerSelonRole(string $role): void
 {
-    if ($role === 'imprimeur') {
+    $roleNormalise = strtolower(trim($role));
+
+    if ($roleNormalise === 'admin') {
+        header('Location: ' . urlApp('imprimeur/documents_simules.php'));
+        exit;
+    }
+
+    if ($roleNormalise === 'imprimeur') {
         header('Location: ' . urlApp('imprimeur/dashboard.php'));
         exit;
     }
 
-    if ($role === 'demandeur') {
+    if ($roleNormalise === 'demandeur') {
         header('Location: ' . urlApp('demandeur/simulateur.php'));
         exit;
     }
 
-    header('Location: ' . urlApp('auth/login.php'));
+    // Sécurité anti-boucle : jamais rediriger vers auth/login.php ici
+    header('Location: ' . urlApp('vitrine.php'));
     exit;
 }
 
@@ -58,8 +66,14 @@ function exigerDemandeur(): void
 
 function exigerImprimeur(): void
 {
-    exigerRole(['imprimeur']);
+    exigerRole(['imprimeur', 'admin']);
 }
+
+function exigerAdmin(): void
+{
+    exigerRole(['admin']);
+}
+
 function exigerGestionTarifs(): void
 {
     exigerRole(['imprimeur', 'admin']);
